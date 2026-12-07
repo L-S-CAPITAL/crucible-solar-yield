@@ -1,0 +1,215 @@
+"use client";
+
+import { useState } from "react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import { AlertTriangle, Battery, Calendar, Sun, Zap } from "lucide-react";
+import { mockSystems, monthlyYield, System } from "@/data/mockSystems";
+
+export default function Home() {
+  const [selected, setSelected] = useState<System>(mockSystems[0]);
+
+  const yieldRatio = (
+    (selected.actualYtdKwh / selected.expectedAnnualKwh) *
+    100
+  ).toFixed(1);
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          Customer Yield & Lifecycle
+        </h1>
+        <p className="mt-1 text-sm text-zinc-400">
+          Actual vs modelled performance, degradation, battery health and
+          service schedule. White-label for your installer brand.
+        </p>
+      </div>
+
+      {/* System selector */}
+      <div className="flex flex-wrap gap-2">
+        {mockSystems.map((s) => (
+          <button
+            key={s.id}
+            onClick={() => setSelected(s)}
+            className={`rounded-lg border px-3 py-2 text-left text-sm transition ${
+              selected.id === s.id
+                ? "border-crucible-orange bg-crucible-orange/10 text-white"
+                : "border-zinc-700 bg-zinc-900/50 text-zinc-300 hover:border-zinc-500"
+            }`}
+          >
+            <div className="font-medium">{s.customer}</div>
+            <div className="text-xs text-zinc-500">{s.sizeKw} kW</div>
+          </button>
+        ))}
+      </div>
+
+      {/* KPI cards */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <KpiCard
+          icon={<Sun className="h-5 w-5 text-crucible-amber" />}
+          label="YTD Yield"
+          value={`${selected.actualYtdKwh.toLocaleString()} kWh`}
+          sub={`${yieldRatio}% of modelled`}
+        />
+        <KpiCard
+          icon={<Zap className="h-5 w-5 text-crucible-orange" />}
+          label="Degradation"
+          value={`${selected.degradationPercent}%`}
+          sub="vs first-year baseline"
+        />
+        {selected.batteryHealthPercent !== undefined && (
+          <KpiCard
+            icon={<Battery className="h-5 w-5 text-green-400" />}
+            label="Battery Health"
+            value={`${selected.batteryHealthPercent}%`}
+            sub={`${selected.batteryKwh} kWh system`}
+          />
+        )}
+        <KpiCard
+          icon={<Calendar className="h-5 w-5 text-blue-400" />}
+          label="Next Service"
+          value={selected.nextServiceDue}
+          sub={`Warranty ${selected.warrantyYears} yrs`}
+        />
+      </div>
+
+      {/* Chart */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 text-sm font-medium text-zinc-300">
+          Monthly Yield — Expected vs Actual
+        </h2>
+        <div className="h-72">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={monthlyYield}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+              <XAxis dataKey="month" stroke="#71717a" fontSize={12} />
+              <YAxis stroke="#71717a" fontSize={12} />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "#18181b",
+                  border: "1px solid #3f3f46",
+                  borderRadius: 8,
+                }}
+              />
+              <Legend />
+              <Line
+                type="monotone"
+                dataKey="expected"
+                stroke="#ffb020"
+                strokeWidth={2}
+                name="Modelled"
+                dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="actual"
+                stroke="#ff6b1a"
+                strokeWidth={2}
+                name="Actual"
+                dot={false}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Alerts + Details */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+          <h2 className="mb-3 flex items-center gap-2 text-sm font-medium text-zinc-300">
+            <AlertTriangle className="h-4 w-4 text-crucible-orange" />
+            Active Alerts
+          </h2>
+          {selected.alerts.length === 0 ? (
+            <p className="text-sm text-zinc-500">No active alerts.</p>
+          ) : (
+            <ul className="space-y-2">
+              {selected.alerts.map((a) => (
+                <li
+                  key={a.id}
+                  className={`rounded-lg border px-3 py-2 text-sm ${
+                    a.severity === "critical"
+                      ? "border-red-800 bg-red-950/40 text-red-200"
+                      : a.severity === "warning"
+                      ? "border-amber-800 bg-amber-950/40 text-amber-200"
+                      : "border-zinc-700 bg-zinc-900/40 text-zinc-300"
+                  }`}
+                >
+                  <div>{a.message}</div>
+                  <div className="mt-1 text-xs opacity-70">{a.date}</div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+          <h2 className="mb-3 text-sm font-medium text-zinc-300">
+            System Details
+          </h2>
+          <dl className="space-y-2 text-sm">
+            <Row label="Address" value={selected.address} />
+            <Row label="Installed" value={selected.installDate} />
+            <Row label="Inverter" value={selected.inverter} />
+            <Row label="Last service" value={selected.lastService} />
+            <Row
+              label="Warranty remaining"
+              value={`${
+                selected.warrantyYears -
+                Math.floor(
+                  (Date.now() - new Date(selected.installDate).getTime()) /
+                    (365.25 * 24 * 3600 * 1000)
+                )
+              } years`}
+            />
+          </dl>
+          <p className="mt-4 text-xs text-zinc-500">
+            Connect real monitoring (Enphase, SolarEdge, Fronius, SMA) via API
+            keys or OAuth in production. This demo uses synthetic data.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function KpiCard({
+  icon,
+  label,
+  value,
+  sub,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  sub: string;
+}) {
+  return (
+    <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+      <div className="flex items-center gap-2 text-zinc-400">
+        {icon}
+        <span className="text-xs uppercase tracking-wider">{label}</span>
+      </div>
+      <div className="mt-2 text-xl font-semibold">{value}</div>
+      <div className="mt-1 text-xs text-zinc-500">{sub}</div>
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex justify-between gap-4">
+      <dt className="text-zinc-500">{label}</dt>
+      <dd className="text-right">{value}</dd>
+    </div>
+  );
+}
