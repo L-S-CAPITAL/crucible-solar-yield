@@ -11,7 +11,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { AlertTriangle, Calendar, Sun, Zap } from "lucide-react";
+import { AlertTriangle, Calendar, Sun, Zap, TrendingDown } from "lucide-react";
 import { mockSystems, monthlyYield, System } from "@/data/mockSystems";
 
 export default function Home() {
@@ -112,6 +112,36 @@ export default function Home() {
             </LineChart>
           </ResponsiveContainer>
         </div>
+      </div>
+
+      {/* Degradation ROI Impact */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
+          <TrendingDown className="h-4 w-4 text-crucible-orange" />
+          Degradation Impact on ROI (25-year)
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-3 mb-4">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs text-zinc-500">Lifetime energy lost</div>
+            <div className="mt-1 text-lg font-semibold">~21,700 kWh</div>
+            <div className="text-xs text-zinc-400">~9% less vs no degradation</div>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs text-zinc-500">Lifetime value lost</div>
+            <div className="mt-1 text-lg font-semibold">$3,300 – $3,900</div>
+            <div className="text-xs text-zinc-400">at 15–18¢/kWh blended</div>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs text-zinc-500">Avg annual impact</div>
+            <div className="mt-1 text-lg font-semibold">~$130 – $156</div>
+            <div className="text-xs text-zinc-400">~870 kWh/year less</div>
+          </div>
+        </div>
+        <p className="text-xs text-zinc-500">
+          Based on Longi LR4-72HPH-455M warranty curve (year 1 <2%, then 0.55%/yr → ≥84.8% at year 25).
+          Brisbane 2026 rates: ~28¢ self-consumption, ~3–5¢ feed-in. Blended value assumes 40–50% self-consumption.
+          Degradation lengthens typical 4–6 year payback by only a few months and reduces 25-year net benefit by ~8–10%.
+        </p>
       </div>
 
       {/* Alerts + Details */}
