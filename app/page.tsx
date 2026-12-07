@@ -11,7 +11,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { AlertTriangle, Battery, Calendar, Sun, Zap } from "lucide-react";
+import { AlertTriangle, Calendar, Sun, Zap } from "lucide-react";
 import { mockSystems, monthlyYield, System } from "@/data/mockSystems";
 
 export default function Home() {
@@ -29,8 +29,8 @@ export default function Home() {
           Customer Yield & Lifecycle
         </h1>
         <p className="mt-1 text-sm text-zinc-400">
-          Actual vs modelled performance, degradation, battery health and
-          service schedule. White-label for your installer brand.
+          Actual vs modelled performance, degradation and service schedule.
+          White-label for your installer brand.
         </p>
       </div>
 
@@ -53,7 +53,7 @@ export default function Home() {
       </div>
 
       {/* KPI cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <KpiCard
           icon={<Sun className="h-5 w-5 text-crucible-amber" />}
           label="YTD Yield"
@@ -64,16 +64,8 @@ export default function Home() {
           icon={<Zap className="h-5 w-5 text-crucible-orange" />}
           label="Degradation"
           value={`${selected.degradationPercent}%`}
-          sub="vs first-year baseline"
+          sub="modelled from Longi warranty"
         />
-        {selected.batteryHealthPercent !== undefined && (
-          <KpiCard
-            icon={<Battery className="h-5 w-5 text-green-400" />}
-            label="Battery Health"
-            value={`${selected.batteryHealthPercent}%`}
-            sub={`${selected.batteryKwh} kWh system`}
-          />
-        )}
         <KpiCard
           icon={<Calendar className="h-5 w-5 text-blue-400" />}
           label="Next Service"
@@ -172,9 +164,12 @@ export default function Home() {
               } years`}
             />
           </dl>
+          {selected.notes && (
+            <p className="mt-4 text-xs text-zinc-400">{selected.notes}</p>
+          )}
           <p className="mt-4 text-xs text-zinc-500">
             Connect real monitoring (Enphase, SolarEdge, Fronius, SMA) via API
-            keys or OAuth in production. This demo uses synthetic data.
+            keys or OAuth in production.
           </p>
         </div>
       </div>
