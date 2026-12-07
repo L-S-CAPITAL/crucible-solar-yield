@@ -397,7 +397,7 @@ function KpiCard({
 }) {
   return (
     <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
-      <div className="flex items-center gap-2 text-zinc-400">{
+      <div className="flex items-center gap-2 text-zinc-400">
         {icon}
         <span className="text-xs uppercase tracking-wider">{label}</span>
       </div>
