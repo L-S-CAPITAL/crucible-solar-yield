@@ -208,6 +208,41 @@ export default function Home() {
         </p>
       </div>
 
+      {/* Panel Placement Optimisation */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
+          <Sun className="h-4 w-4 text-crucible-amber" />
+          Panel Placement Optimisation — 7 Tarbet St, Kenmore
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 text-xs text-zinc-400">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">Site coordinates</div>
+            <p className="mt-1">Approx. -27.514, 152.941 (7 Tarbet Street, Kenmore QLD 4069)</p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">Brisbane sun path</div>
+            <p className="mt-1">Sun travels through the northern sky. Midday sun high in summer (~85°), lower in winter (~39°). Best fixed orientation: true north.</p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">Optimal fixed layout</div>
+            <p className="mt-1">True north at ~26–28° tilt maximises annual kWh. North-east / north-west are within ~4–5%. East or west typically 12–15% less annual but better match for morning/afternoon loads.</p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">Practical tips for this roof</div>
+            <ul className="mt-1 list-disc space-y-1 pl-4">
+              <li>Prefer any north-facing roof plane for max annual yield.</li>
+              <li>East-west split can raise self-consumption if usage is morning + evening.</li>
+              <li>Avoid or minimise south-facing panels (often 25–35% lower annual output).</li>
+              <li>Check for shading from trees or neighbouring roofs on the northern aspect.</li>
+              <li>Typical roof pitch (20–30°) is already close to ideal for Brisbane.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-zinc-500">
+          Based on Brisbane latitude (~27.5°S), Global Solar Atlas optimum tilt ~28°, and local orientation studies (north ≈ 100%, NE/NW ≈ 95–97%, E/W ≈ 85–88%). Your existing 6.37 kW system production is already strong relative to modelled expectations.
+        </p>
+      </div>
+
       {/* Degradation ROI Impact */}
       <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
