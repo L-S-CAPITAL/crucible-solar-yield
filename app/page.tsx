@@ -11,7 +11,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { AlertTriangle, Calendar, Sun, Zap, TrendingDown, Lightbulb } from "lucide-react";
+import { AlertTriangle, Calendar, Sun, Zap, TrendingDown, Lightbulb, Cpu } from "lucide-react";
 import { mockSystems, monthlyYield, System } from "@/data/mockSystems";
 
 export default function Home() {
@@ -156,6 +156,55 @@ export default function Home() {
         </div>
         <p className="mt-3 text-xs text-zinc-500">
           Figures derived from Enphase lifetime and annual screenshots. Rates approximate for Energex / SEQ Dec 2026 (flat ~28¢, peak higher on TOU, FiT 2–5¢).
+        </p>
+      </div>
+
+      {/* Battery Algorithms */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
+          <Cpu className="h-4 w-4 text-blue-400" />
+          Battery Optimisation Algorithms (Hypothetical)
+        </h2>
+        <div className="space-y-3 text-xs text-zinc-400">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">1. Self-consumption maximisation (rule-based)</div>
+            <p className="mt-1">
+              Charge whenever solar exceeds load. Discharge whenever load exceeds solar.
+              Simple, works well with high surplus. Priority: avoid grid import first.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">2. Time-of-use (TOU) arbitrage</div>
+            <p className="mt-1">
+              Charge from solar (or cheap off-peak grid if needed). Discharge only during defined peak windows (e.g. 4–9 pm).
+              Value = peak rate − FiT. In SEQ this is usually the highest-ROI strategy.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">3. Peak shaving / demand charge reduction</div>
+            <p className="mt-1">
+              Cap site demand below a threshold by discharging when instantaneous load would exceed it.
+              More relevant for commercial tariffs; limited residential value unless on a demand tariff.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">4. Model Predictive Control (MPC)</div>
+            <p className="mt-1">
+              Forecast next 24 h solar + load. Optimise charge/discharge schedule to minimise cost subject to battery SoC, power limits, and degradation.
+              Typically solved as a linear or mixed-integer program each hour. Highest theoretical value, needs forecasts.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="font-medium text-zinc-300">5. Simple threshold / price-based dispatch</div>
+            <p className="mt-1">
+              Charge if price < threshold A (or solar available). Discharge if price > threshold B.
+              Easy to implement on most hybrid inverters. Thresholds can be set from historical peak vs FiT spread.
+            </p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-zinc-500">
+          For this system (high solar surplus, low FiT, high evening rates) algorithm 2 (TOU arbitrage) or 4 (MPC) would usually deliver the best savings.
+          Rule-based self-consumption (1) is a strong default if forecast data is unavailable.
         </p>
       </div>
 
@@ -348,7 +397,7 @@ function KpiCard({
 }) {
   return (
     <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
-      <div className="flex items-center gap-2 text-zinc-400">
+      <div className="flex items-center gap-2 text-zinc-400">{
         {icon}
         <span className="text-xs uppercase tracking-wider">{label}</span>
       </div>
