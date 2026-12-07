@@ -197,7 +197,7 @@ export default function Home() {
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
             <div className="font-medium text-zinc-300">5. Simple threshold / price-based dispatch</div>
             <p className="mt-1">
-              Charge if price < threshold A (or solar available). Discharge if price > threshold B.
+              Charge if price &lt; threshold A (or solar available). Discharge if price &gt; threshold B.
               Easy to implement on most hybrid inverters. Thresholds can be set from historical peak vs FiT spread.
             </p>
           </div>
@@ -267,7 +267,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-xs text-zinc-500">
-          Based on Longi LR4-72HPH-455M warranty curve (year 1 <2%, then 0.55%/yr → ≥84.8% at year 25).
+          Based on Longi LR4-72HPH-455M warranty curve (year 1 &lt;2%, then 0.55%/yr → ≥84.8% at year 25).
           Brisbane 2026 rates: ~28¢ self-consumption, ~3–5¢ feed-in. Blended value assumes 40–50% self-consumption.
           Degradation lengthens typical 4–6 year payback by only a few months and reduces 25-year net benefit by ~8–10%.
         </p>
@@ -292,7 +292,7 @@ export default function Home() {
             <tbody className="text-zinc-300">
               <tr className="border-b border-zinc-800/50">
                 <td className="py-2 pr-4">Longi LR4-72HPH (this system)</td>
-                <td className="py-2 pr-4"><2%</td>
+                <td className="py-2 pr-4">&lt;2%</td>
                 <td className="py-2 pr-4">0.55%</td>
                 <td className="py-2 pr-4">≥84.8%</td>
                 <td className="py-2">Mono PERC Hi-MO 4m</td>
