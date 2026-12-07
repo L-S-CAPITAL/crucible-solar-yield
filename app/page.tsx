@@ -163,48 +163,61 @@ export default function Home() {
       <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
           <Cpu className="h-4 w-4 text-blue-400" />
-          Battery Optimisation Algorithms (Hypothetical)
+          Specific Battery Optimisation Algorithms
         </h2>
         <div className="space-y-3 text-xs text-zinc-400">
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
             <div className="font-medium text-zinc-300">1. Self-consumption maximisation (rule-based)</div>
-            <p className="mt-1">
-              Charge whenever solar exceeds load. Discharge whenever load exceeds solar.
-              Simple, works well with high surplus. Priority: avoid grid import first.
+            <p className="mt-1 font-mono text-[11px] leading-relaxed">
+              IF solar_power > load_power AND SoC < 100% THEN charge = min(solar - load, max_charge)<br />
+              ELSE IF load_power > solar_power AND SoC > min_SoC THEN discharge = min(load - solar, max_discharge)<br />
+              ELSE idle
             </p>
+            <p className="mt-1">Priority: avoid grid import. Best when surplus is high and no TOU differential.</p>
           </div>
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-            <div className="font-medium text-zinc-300">2. Time-of-use (TOU) arbitrage</div>
-            <p className="mt-1">
-              Charge from solar (or cheap off-peak grid if needed). Discharge only during defined peak windows (e.g. 4–9 pm).
-              Value = peak rate − FiT. In SEQ this is usually the highest-ROI strategy.
+            <div className="font-medium text-zinc-300">2. Time-of-use (TOU) peak arbitrage</div>
+            <p className="mt-1 font-mono text-[11px] leading-relaxed">
+              Peak window = 16:00–21:00 (configurable)<br />
+              IF in_peak AND SoC > min_SoC THEN discharge to cover load (or export if allowed)<br />
+              ELSE IF solar_surplus AND SoC < 100% THEN charge from solar<br />
+              ELSE hold
             </p>
+            <p className="mt-1">Value per kWh shifted ≈ peak_rate − FiT. Highest ROI for most SEQ residential sites.</p>
           </div>
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-            <div className="font-medium text-zinc-300">3. Peak shaving / demand charge reduction</div>
-            <p className="mt-1">
-              Cap site demand below a threshold by discharging when instantaneous load would exceed it.
-              More relevant for commercial tariffs; limited residential value unless on a demand tariff.
+            <div className="font-medium text-zinc-300">3. Price-threshold dispatch</div>
+            <p className="mt-1 font-mono text-[11px] leading-relaxed">
+              IF price < charge_threshold (e.g. 5¢) OR solar_surplus THEN charge<br />
+              IF price > discharge_threshold (e.g. 35¢) THEN discharge<br />
+              ELSE idle
             </p>
+            <p className="mt-1">Works with spot or TOU pricing. Thresholds can be learned from historical spread.</p>
           </div>
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-            <div className="font-medium text-zinc-300">4. Model Predictive Control (MPC)</div>
-            <p className="mt-1">
-              Forecast next 24 h solar + load. Optimise charge/discharge schedule to minimise cost subject to battery SoC, power limits, and degradation.
-              Typically solved as a linear or mixed-integer program each hour. Highest theoretical value, needs forecasts.
+            <div className="font-medium text-zinc-300">4. Peak shaving (demand limiting)</div>
+            <p className="mt-1 font-mono text-[11px] leading-relaxed">
+              demand_limit = target_kW<br />
+              IF site_load > demand_limit AND SoC > min THEN discharge = site_load - demand_limit<br />
+              ELSE charge from surplus
             </p>
+            <p className="mt-1">Reduces demand charges. Most useful on commercial tariffs; limited for standard residential.</p>
           </div>
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
-            <div className="font-medium text-zinc-300">5. Simple threshold / price-based dispatch</div>
-            <p className="mt-1">
-              Charge if price &lt; threshold A (or solar available). Discharge if price &gt; threshold B.
-              Easy to implement on most hybrid inverters. Thresholds can be set from historical peak vs FiT spread.
+            <div className="font-medium text-zinc-300">5. Model Predictive Control (MPC) — rolling 24 h</div>
+            <p className="mt-1 font-mono text-[11px] leading-relaxed">
+              Forecast solar[0..23], load[0..23], price[0..23]<br />
+              Minimise Σ cost_t subject to:<br />
+              &nbsp;&nbsp;SoC[t+1] = SoC[t] + η·charge[t] - discharge[t]/η<br />
+              &nbsp;&nbsp;0 ≤ charge,discharge ≤ power_limit<br />
+              &nbsp;&nbsp;min_SoC ≤ SoC ≤ max_SoC<br />
+              Solve as LP / MILP each hour, apply first step, repeat.
             </p>
+            <p className="mt-1">Highest theoretical value. Requires reliable forecasts (e.g. from Enphase or weather API).</p>
           </div>
         </div>
         <p className="mt-3 text-xs text-zinc-500">
-          For this system (high solar surplus, low FiT, high evening rates) algorithm 2 (TOU arbitrage) or 4 (MPC) would usually deliver the best savings.
-          Rule-based self-consumption (1) is a strong default if forecast data is unavailable.
+          For this high-surplus SEQ site, TOU arbitrage (2) or price-threshold (3) usually outperform pure self-consumption. MPC (5) is best when forecasts are available. All assume round-trip efficiency ~90% and min SoC 10–20%.
         </p>
       </div>
 
@@ -267,7 +280,7 @@ export default function Home() {
           </div>
         </div>
         <p className="text-xs text-zinc-500">
-          Based on Longi LR4-72HPH-455M warranty curve (year 1 &lt;2%, then 0.55%/yr → ≥84.8% at year 25).
+          Based on Longi LR4-72HPH-455M warranty curve (year 1 <2%, then 0.55%/yr → ≥84.8% at year 25).
           Brisbane 2026 rates: ~28¢ self-consumption, ~3–5¢ feed-in. Blended value assumes 40–50% self-consumption.
           Degradation lengthens typical 4–6 year payback by only a few months and reduces 25-year net benefit by ~8–10%.
         </p>
@@ -292,7 +305,7 @@ export default function Home() {
             <tbody className="text-zinc-300">
               <tr className="border-b border-zinc-800/50">
                 <td className="py-2 pr-4">Longi LR4-72HPH (this system)</td>
-                <td className="py-2 pr-4">&lt;2%</td>
+                <td className="py-2 pr-4"><2%</td>
                 <td className="py-2 pr-4">0.55%</td>
                 <td className="py-2 pr-4">≥84.8%</td>
                 <td className="py-2">Mono PERC Hi-MO 4m</td>
