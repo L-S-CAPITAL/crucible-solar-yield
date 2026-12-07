@@ -11,7 +11,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import { AlertTriangle, Calendar, Sun, Zap, TrendingDown } from "lucide-react";
+import { AlertTriangle, Calendar, Sun, Zap, TrendingDown, Lightbulb } from "lucide-react";
 import { mockSystems, monthlyYield, System } from "@/data/mockSystems";
 
 export default function Home() {
@@ -112,6 +112,51 @@ export default function Home() {
             </LineChart>
           </ResponsiveContainer>
         </div>
+      </div>
+
+      {/* Optimisation */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
+          <Lightbulb className="h-4 w-4 text-crucible-amber" />
+          Optimisation Tips
+        </h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs font-medium text-zinc-300">Production vs Consumption</div>
+            <p className="mt-1 text-xs text-zinc-400">
+              Lifetime production ~37.4–38.0 MWh vs consumption ~25.4 MWh (solar offset ~147%).
+              Annual production ~9.5–10.1 MWh against ~5.8–6.6 MWh consumption.
+              Strong surplus — most value comes from maximising self-consumption rather than export.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs font-medium text-zinc-300">Export value (off-peak / standard FiT)</div>
+            <p className="mt-1 text-xs text-zinc-400">
+              Net export ~12 MWh lifetime. At typical SEQ FiT of 3–5¢/kWh that is only ~$360–$600 total so far.
+              Daytime export is low-value. Shift flexible loads (hot water, pool, EV, appliances) into solar hours to turn 3–5¢ export into 28¢ avoided import.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs font-medium text-zinc-300">Battery optimisation (hypothetical)</div>
+            <p className="mt-1 text-xs text-zinc-400">
+              A battery would store surplus daytime solar and discharge during peak (often 4–9 pm at ~40–48¢/kWh).
+              Value of shifting 1 kWh from export (4¢) to peak avoidance (~45¢) ≈ 41¢.
+              10 kWh usable daily shift ≈ $1,500/year potential. Grid-export arbitrage is rarely better than self-consumption in SEQ because FiTs are low and peak rates are high.
+            </p>
+          </div>
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
+            <div className="text-xs font-medium text-zinc-300">Quick actions</div>
+            <ul className="mt-1 list-disc space-y-1 pl-4 text-xs text-zinc-400">
+              <li>Run high-draw appliances during solar production (10 am–3 pm).</li>
+              <li>Check retailer for better FiT or time-of-use plans that reward evening use of stored solar.</li>
+              <li>If adding a battery later, size for daily surplus and target peak-period discharge.</li>
+              <li>Monitor Enphase for soiling or shading that reduces self-consumption windows.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-zinc-500">
+          Figures derived from Enphase lifetime and annual screenshots. Rates approximate for Energex / SEQ Dec 2026 (flat ~28¢, peak higher on TOU, FiT 2–5¢).
+        </p>
       </div>
 
       {/* Degradation ROI Impact */}
