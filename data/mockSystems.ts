@@ -5,15 +5,14 @@ export interface System {
   installDate: string;
   sizeKw: number;
   inverter: string;
-  batteryKwh?: number;
   expectedAnnualKwh: number;
   actualYtdKwh: number;
   degradationPercent: number;
-  batteryHealthPercent?: number;
   lastService: string;
   nextServiceDue: string;
   warrantyYears: number;
   alerts: Alert[];
+  notes?: string;
 }
 
 export interface Alert {
@@ -23,89 +22,50 @@ export interface Alert {
   date: string;
 }
 
+// Longi LR4-72HPH-455M (Hi-MO 4m mono PERC) public warranty degradation:
+// First year <2%, then 0.55% per year. Guaranteed ≥84.8% at year 25.
+// System installed 7 Dec 2022 → ~4 years old as of Dec 2026.
+// Modelled cumulative degradation ≈ 2% + 3 × 0.55% = 3.65%.
+
 export const mockSystems: System[] = [
   {
-    id: "SYS-001",
-    customer: "Mitchell Residence",
-    address: "42 River Rd, Indooroopilly QLD",
-    installDate: "2023-03-15",
-    sizeKw: 8.2,
-    inverter: "Fronius Primo 8.2",
-    batteryKwh: 10,
-    expectedAnnualKwh: 11200,
-    actualYtdKwh: 10450,
-    degradationPercent: 1.8,
-    batteryHealthPercent: 97,
-    lastService: "2025-11-02",
-    nextServiceDue: "2026-05-02",
+    id: "SYS-KENMORE",
+    customer: "Tarbet Street Residence",
+    address: "7 Tarbet Street, Kenmore QLD 4069",
+    installDate: "2022-12-07",
+    sizeKw: 6.37,
+    inverter: "14 × Enphase IQ7A",
+    expectedAnnualKwh: 9500,
+    actualYtdKwh: 8300,
+    degradationPercent: 3.65,
+    lastService: "None listed",
+    nextServiceDue: "None listed",
     warrantyYears: 25,
+    notes:
+      "Longi LR4-72HPH-455M panels. Lifetime production ~37.4–38.0 MWh (2022–2026). Annuals: 2023 ~10.1 MWh, 2024 ~9.5 MWh, 2025 9.5 MWh, 2026 YTD 8.3 MWh. Enphase Site ID 3741644. Installed by Positronic Solar.",
     alerts: [
       {
         id: "a1",
-        severity: "warning",
-        message: "Yield 6.7% below modelled YTD — possible soiling or shading",
-        date: "2026-12-01",
-      },
-    ],
-  },
-  {
-    id: "SYS-002",
-    customer: "Chen Family",
-    address: "18 Maple St, Toowong QLD",
-    installDate: "2024-08-20",
-    sizeKw: 6.6,
-    inverter: "SolarEdge SE6000",
-    batteryKwh: 13.5,
-    expectedAnnualKwh: 8900,
-    actualYtdKwh: 9200,
-    degradationPercent: 0.4,
-    batteryHealthPercent: 99,
-    lastService: "2026-02-10",
-    nextServiceDue: "2026-08-10",
-    warrantyYears: 25,
-    alerts: [],
-  },
-  {
-    id: "SYS-003",
-    customer: "Patel Commercial",
-    address: "7 Industrial Ave, Wacol QLD",
-    installDate: "2022-11-05",
-    sizeKw: 15.0,
-    inverter: "SMA Sunny Tripower 15",
-    expectedAnnualKwh: 19800,
-    actualYtdKwh: 17200,
-    degradationPercent: 3.1,
-    lastService: "2025-06-18",
-    nextServiceDue: "2026-06-18",
-    warrantyYears: 20,
-    alerts: [
-      {
-        id: "a2",
-        severity: "critical",
-        message: "Inverter fault code 103 — efficiency drop detected",
-        date: "2026-11-28",
-      },
-      {
-        id: "a3",
         severity: "info",
-        message: "Annual clean due — schedule before wet season",
-        date: "2026-11-15",
+        message:
+          "Degradation modelled from Longi public warranty: <2% year 1, then 0.55%/yr → ~3.65% at year 4",
+        date: "2026-12-07",
       },
     ],
   },
 ];
 
 export const monthlyYield = [
-  { month: "Jan", expected: 980, actual: 920 },
-  { month: "Feb", expected: 890, actual: 850 },
-  { month: "Mar", expected: 820, actual: 790 },
-  { month: "Apr", expected: 740, actual: 710 },
-  { month: "May", expected: 680, actual: 650 },
-  { month: "Jun", expected: 620, actual: 590 },
-  { month: "Jul", expected: 650, actual: 610 },
-  { month: "Aug", expected: 720, actual: 700 },
-  { month: "Sep", expected: 810, actual: 780 },
-  { month: "Oct", expected: 920, actual: 880 },
-  { month: "Nov", expected: 1010, actual: 960 },
-  { month: "Dec", expected: 1050, actual: 990 },
+  { month: "Jan", expected: 950, actual: 860 },
+  { month: "Feb", expected: 820, actual: 740 },
+  { month: "Mar", expected: 760, actual: 720 },
+  { month: "Apr", expected: 680, actual: 760 },
+  { month: "May", expected: 620, actual: 590 },
+  { month: "Jun", expected: 580, actual: 590 },
+  { month: "Jul", expected: 620, actual: 700 },
+  { month: "Aug", expected: 700, actual: 750 },
+  { month: "Sep", expected: 780, actual: 820 },
+  { month: "Oct", expected: 860, actual: 700 },
+  { month: "Nov", expected: 920, actual: 800 },
+  { month: "Dec", expected: 960, actual: 220 },
 ];
