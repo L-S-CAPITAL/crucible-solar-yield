@@ -118,7 +118,7 @@ export default function Home() {
       <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-medium text-zinc-300">
           <TrendingDown className="h-4 w-4 text-crucible-orange" />
-          Degradation Impact on ROI (25-year)
+          Degradation Impact on ROI (25-year) — This System
         </h2>
         <div className="grid gap-4 sm:grid-cols-3 mb-4">
           <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-3">
@@ -141,6 +141,89 @@ export default function Home() {
           Based on Longi LR4-72HPH-455M warranty curve (year 1 <2%, then 0.55%/yr → ≥84.8% at year 25).
           Brisbane 2026 rates: ~28¢ self-consumption, ~3–5¢ feed-in. Blended value assumes 40–50% self-consumption.
           Degradation lengthens typical 4–6 year payback by only a few months and reduces 25-year net benefit by ~8–10%.
+        </p>
+      </div>
+
+      {/* Brand Comparison */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-4">
+        <h2 className="mb-4 text-sm font-medium text-zinc-300">
+          Common Panel Brands — Degradation Comparison (Australian market)
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-zinc-800 text-zinc-500">
+                <th className="pb-2 pr-4 font-medium">Brand / Series</th>
+                <th className="pb-2 pr-4 font-medium">Year 1</th>
+                <th className="pb-2 pr-4 font-medium">Then /yr</th>
+                <th className="pb-2 pr-4 font-medium">Year 25</th>
+                <th className="pb-2 font-medium">Notes</th>
+              </tr>
+            </thead>
+            <tbody className="text-zinc-300">
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">Longi LR4-72HPH (this system)</td>
+                <td className="py-2 pr-4"><2%</td>
+                <td className="py-2 pr-4">0.55%</td>
+                <td className="py-2 pr-4">≥84.8%</td>
+                <td className="py-2">Mono PERC Hi-MO 4m</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">Jinko Tiger Neo (N-type)</td>
+                <td className="py-2 pr-4">1%</td>
+                <td className="py-2 pr-4">0.40%</td>
+                <td className="py-2 pr-4">~89.4%</td>
+                <td className="py-2">30-yr power warranty on many models</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">Trina Vertex S+ (N-type)</td>
+                <td className="py-2 pr-4">1%</td>
+                <td className="py-2 pr-4">0.40%</td>
+                <td className="py-2 pr-4">~89.4%</td>
+                <td className="py-2">Very common in AU residential</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">Canadian Solar TOPHiKu6</td>
+                <td className="py-2 pr-4">1%</td>
+                <td className="py-2 pr-4">0.40%</td>
+                <td className="py-2 pr-4">~89.4%</td>
+                <td className="py-2">N-type TOPCon</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">JA Solar DeepBlue 4.0</td>
+                <td className="py-2 pr-4">1%</td>
+                <td className="py-2 pr-4">0.40%</td>
+                <td className="py-2 pr-4">~89.4%</td>
+                <td className="py-2">N-type</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">Qcells Q.TRON</td>
+                <td className="py-2 pr-4">1.5%</td>
+                <td className="py-2 pr-4">0.33%</td>
+                <td className="py-2 pr-4">~90.6%</td>
+                <td className="py-2">N-type, strong product warranty</td>
+              </tr>
+              <tr className="border-b border-zinc-800/50">
+                <td className="py-2 pr-4">REC Alpha Pure-RX</td>
+                <td className="py-2 pr-4">~0.5–1%</td>
+                <td className="py-2 pr-4">0.25%</td>
+                <td className="py-2 pr-4">≥92%</td>
+                <td className="py-2">Premium HJT, lowest degradation</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4">Maxeon / SunPower (IBC)</td>
+                <td className="py-2 pr-4">~2%</td>
+                <td className="py-2 pr-4">0.25%</td>
+                <td className="py-2 pr-4">≥92%</td>
+                <td className="py-2">Up to 40-yr warranty on some models</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs text-zinc-500">
+          Typical current N-type TOPCon lines (Jinko, Trina, Canadian, JA) warrant ~1% year 1 then 0.4%/yr.
+          Premium HJT/IBC (REC, Maxeon) warrant ~0.25%/yr. Older P-type PERC (like this Longi) is usually ~2% then 0.55%.
+          Real-world field rates are often better than the warranty floor. Sources: manufacturer warranties, SolarQuotes, NREL field studies.
         </p>
       </div>
 
